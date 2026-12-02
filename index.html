@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Float Pool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-tap-h
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:10px 12px 14px;user-select:none}
+.app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));user-select:none;box-sizing:border-box}
 
 /* header */
 .top{display:flex;align-items:center;gap:10px}
@@ -464,7 +464,7 @@ button.chip.now:active{transform:scale(.96)}
   *{animation:none!important;transition:none!important}
 }
 /* ---- compact layout: give the feed the room ---- */
-.app{gap:7px;padding:8px 10px 10px}
+.app{gap:7px;padding:calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
 .top{gap:8px}
 .clock{font-size:17px;padding:4px 10px;border-radius:12px}
 .unit{font-size:11.5px}
@@ -4194,9 +4194,11 @@ let last = 0;
 /* secret review speed: tap the patient's face to play the whole shift at half speed (the snail still slows it further) */
 const REVIEW_RATE = 0.5;
 let reviewSlow = false;
-try{ reviewSlow = localStorage.getItem("fp-review") === "1"; }catch(e){}
+const inStoreApp = () => { try{ return !!(window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()); }catch(e){ return false; } };
+try{ reviewSlow = !inStoreApp() && localStorage.getItem("fp-review") === "1"; }catch(e){}
 function showReviewBadge(){ document.getElementById("clock").classList.toggle("review", reviewSlow); }
 document.getElementById("ptAv").addEventListener("click", ()=>{
+  if(inStoreApp()) return; // the secret review button only exists in the web version
   reviewSlow = !reviewSlow;
   try{ localStorage.setItem("fp-review", reviewSlow ? "1" : "0"); }catch(e){}
   showReviewBadge(); sfx.tap();

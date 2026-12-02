@@ -1,0 +1,20 @@
+{
+  "name": "float-pool",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Float Pool: a cozy nursing time-management game",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "sync": "npm run build && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "8.3.7",
+    "@capacitor/ios": "8.3.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.3.7",
+    "@fontsource/fredoka": "5.3.0",
+    "@fontsource/nunito": "5.3.0"
+  }
+}

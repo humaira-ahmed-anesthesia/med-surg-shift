@@ -1,0 +1,11 @@
+{
+  "appId": "com.humairaahmed.floatpool",
+  "appName": "Float Pool",
+  "webDir": "www",
+  "backgroundColor": "#fff3e2",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#fff3e2",
+    "scrollEnabled": false
+  }
+}
